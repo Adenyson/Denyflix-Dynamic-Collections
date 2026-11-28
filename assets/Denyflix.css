@@ -1,9 +1,27 @@
 /* ==========================================================
    DENYFLIX — LIQUID GLASS
-   Tema visual para Jellyfin — organizado por setores
+   Personalização visual para Jellyfin 12.4
+
+   SETORES:
+   01. Identidade visual e cores
+   02. Cabeçalho Liquid Glass
+   03. Navegação transparente
+   04. Painéis e menus Liquid Glass
+   05. Cartões Liquid Glass
+   06. Foco e seleção vermelha
+   07. Progresso dos filmes e abas
+   08. Ícones Liquid Glass
+   09. Foto do perfil
+   10. Logo Denyflix
+   11. Correções Xbox / TV
    ========================================================== */
 
-/* 01. Identidade visual */
+
+/* ==========================================================
+   01. IDENTIDADE VISUAL — CORES DENYFLIX
+   Define o vermelho principal e as cores da interface.
+   ========================================================== */
+
 :root {
     --jf-palette-primary-main: #E50914 !important;
     --jf-palette-secondary-main: #E50914 !important;
@@ -11,17 +29,37 @@
     --jf-palette-secondary-dark: #99000A !important;
 }
 
-/* 02. Cabeçalho — Liquid Glass */
+
+/* ==========================================================
+   02. CABEÇALHO — LIQUID GLASS
+   Aplica transparência, desfoque e reflexo ao cabeçalho.
+   ========================================================== */
+
 .MuiAppBar-root,
 .skinHeader {
-    background: linear-gradient(135deg, rgba(35,29,35,.68), rgba(12,12,17,.48)) !important;
+    background: linear-gradient(
+        135deg,
+        rgba(35, 29, 35, .68),
+        rgba(12, 12, 17, .48)
+    ) !important;
+
     -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
     backdrop-filter: blur(28px) saturate(180%) !important;
+
     border-bottom: 1px solid rgba(255,255,255,.16) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 30px rgba(0,0,0,.20) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 8px 30px rgba(0,0,0,.20) !important;
 }
 
-/* 03. Navegação transparente */
+
+/* ==========================================================
+   03. BARRA DE NAVEGAÇÃO — TRANSPARENTE
+   Mantém a barra de navegação sem fundo próprio.
+   Não altera seu posicionamento.
+   ========================================================== */
+
 .MuiToolbar-root,
 .headerTabs,
 .headerTop {
@@ -29,27 +67,33 @@
     background-color: transparent !important;
 }
 
-/* 04. Painéis, menus e diálogos */
+
+/* ==========================================================
+   04. PAINÉIS, MENUS E JANELAS — LIQUID GLASS
+   Aplica vidro fosco aos menus, diálogos e painéis.
+   ========================================================== */
+
 .MuiPaper-root,
 .paperList,
 .dialog {
-    background: linear-gradient(145deg, rgba(48,43,50,.72), rgba(17,16,21,.76)) !important;
+    background: linear-gradient(
+        145deg,
+        rgba(48, 43, 50, .72),
+        rgba(17, 16, 21, .76)
+    ) !important;
+
     -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
     backdrop-filter: blur(24px) saturate(165%) !important;
+
     border: 1px solid rgba(255,255,255,.13) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 35px rgba(0,0,0,.22) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 12px 35px rgba(0,0,0,.22) !important;
 }
 
-/* 05. Cartões — Liquid Glass */
-.visualCardBox,
-.cardBox.visualCardBox {
-    background: linear-gradient(145deg, rgba(48,43,50,.62), rgba(17,16,21,.72)) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    backdrop-filter: blur(18px) saturate(160%) !important;
-    border: 1px solid rgba(255,255,255,.16) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.20) !important;
-    border-radius: 16px !important;
-}
+
+/* Reflexo e acabamento das superfícies de vidro */
 
 .MuiAppBar-root,
 .MuiPaper-root,
@@ -57,46 +101,126 @@
     background-clip: padding-box !important;
 }
 
-/* 06. Foco e seleção vermelha */
+
+/* ==========================================================
+   05. CARTÕES — LIQUID GLASS
+   Personaliza a aparência dos cartões de filmes e séries.
+   ========================================================== */
+
+.visualCardBox,
+.cardBox.visualCardBox {
+    background: linear-gradient(
+        145deg,
+        rgba(48, 43, 50, .62),
+        rgba(17, 16, 21, .72)
+    ) !important;
+
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+
+    border: 1px solid rgba(255,255,255,.16) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 -1px 0 rgba(255,255,255,.04),
+        0 8px 24px rgba(0,0,0,.20) !important;
+
+    border-radius: 16px !important;
+}
+
+
+/* ==========================================================
+   06. FOCO E SELEÇÃO — VERMELHO DENYFLIX
+   Destaca o elemento selecionado pelo controle Xbox,
+   teclado ou navegação da interface.
+   ========================================================== */
+
+/* Borda vermelha no cartão selecionado */
+
 .card:focus .cardBox.visualCardBox,
 .card:focus .cardBox:not(.visualCardBox) .cardScalable {
     border-color: #E50914 !important;
-    box-shadow: 0 0 0 2px rgba(229,9,20,.75), 0 0 18px rgba(229,9,20,.28) !important;
+
+    box-shadow:
+        0 0 0 2px rgba(229,9,20,.75),
+        0 0 18px rgba(229,9,20,.28) !important;
 }
+
+
+/* Evita que cartões sem foco fiquem destacados */
 
 .card:not(:focus) .cardBox.visualCardBox {
     border-color: rgba(255,255,255,.12) !important;
     box-shadow: none !important;
 }
 
-/* 07. Progresso e abas */
-.itemProgressBarForeground { background: #E50914 !important; }
+
+/* ==========================================================
+   07. PROGRESSO E ABAS
+   Vermelho Denyflix nas barras de progresso e abas ativas.
+   ========================================================== */
+
+/* Progresso de reprodução dos filmes */
+
+.itemProgressBarForeground {
+    background: #E50914 !important;
+}
+
+
+/* Aba selecionada */
 
 .emby-tab-button-active {
     color: #FFFFFF !important;
     border-bottom: 2px solid #E50914 !important;
 }
 
-/* 08. Ícones do cabeçalho — vidro */
+
+/* ==========================================================
+   08. ÍCONES — LIQUID GLASS
+   Aplica aparência de vidro aos botões do cabeçalho.
+   ========================================================== */
+
+/* Superfície dos botões */
+
 .MuiAppBar-root .MuiIconButton-root,
 .skinHeader .headerButton,
 .skinHeader .paper-icon-button-light {
-    background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.045)) !important;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.18),
+        rgba(255,255,255,.045)
+    ) !important;
+
     border: 1px solid rgba(255,255,255,.22) !important;
     border-radius: 50% !important;
+
     backdrop-filter: blur(18px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-    box-shadow: inset 0 1px 1px rgba(255,255,255,.22), 0 4px 14px rgba(0,0,0,.22) !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.22),
+        0 4px 14px rgba(0,0,0,.22) !important;
+
     transition: background .2s ease, box-shadow .2s ease;
 }
+
+
+/* Destaque vermelho quando o botão recebe foco */
 
 .MuiAppBar-root .MuiIconButton-root:focus-visible,
 .skinHeader .headerButton:focus-visible,
 .skinHeader .paper-icon-button-light:focus-visible {
     background: rgba(229,9,20,.25) !important;
     border-color: #E50914 !important;
-    box-shadow: inset 0 1px 1px rgba(255,255,255,.2), 0 0 0 2px #E50914, 0 0 18px rgba(229,9,20,.28) !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.2),
+        0 0 0 2px #E50914,
+        0 0 18px rgba(229,9,20,.28) !important;
 }
+
+
+/* Cor branca dos ícones */
 
 .MuiAppBar-root .MuiIconButton-root svg,
 .skinHeader .headerButton svg {
@@ -104,7 +228,14 @@
     fill: currentColor;
 }
 
-/* 09. Foto do perfil — correção Xbox/TV */
+
+/* ==========================================================
+   09. FOTO DO PERFIL — CORREÇÃO XBOX / TV
+   Impede que a foto desapareça, seja comprimida ou cortada.
+   ========================================================== */
+
+/* Área do botão do perfil */
+
 .headerUserButton {
     display: inline-flex !important;
     visibility: visible !important;
@@ -112,39 +243,62 @@
     overflow: visible !important;
     flex-shrink: 0 !important;
     position: relative !important;
+
     width: 2.8em !important;
     height: 2.8em !important;
+
     min-width: 2.8em !important;
     min-height: 2.8em !important;
 }
+
+
+/* Imagem do perfil */
 
 .headerUserButton img,
 .headerUserButton .headerUserButtonImage {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
+
     width: 100% !important;
     height: 100% !important;
+
     object-fit: cover !important;
     border-radius: 50% !important;
 }
+
+
+/* Evita a compressão da área direita do cabeçalho */
 
 .skinHeader .headerRight {
     flex-shrink: 0 !important;
     overflow: visible !important;
 }
 
-/* 10. Logo no cabeçalho TV */
+
+/* ==========================================================
+   10. LOGO DENYFLIX — CABEÇALHO TV
+   Preserva as dimensões e evita cortes na logo.
+   ========================================================== */
+
+/* Logo no cabeçalho clássico */
+
 .layout-tv .pageTitleWithDefaultLogo.pageTitleWithLogo {
     width: 8em !important;
     min-width: 8em !important;
     max-width: 8em !important;
+
     height: 2.8em !important;
+
     background-size: contain !important;
     background-position: left center !important;
     background-repeat: no-repeat !important;
+
     flex-shrink: 0 !important;
 }
+
+
+/* Logo no cabeçalho moderno */
 
 .layout-tv .MuiButton-root:has(.MuiButton-startIcon img) {
     flex-shrink: 0 !important;
@@ -152,20 +306,35 @@
     overflow: visible !important;
 }
 
+
+/* Dimensões da imagem da logo */
+
 .layout-tv .MuiButton-startIcon img {
     max-width: 8em !important;
     max-height: 2.8em !important;
+
     width: auto !important;
     height: auto !important;
+
     object-fit: contain !important;
 }
 
-/* 11. Botões Voltar e Home — correção Xbox/TV */
+
+/* ==========================================================
+   11. NAVEGAÇÃO — CORREÇÕES PARA XBOX / TV
+   Corrige ampliação e cortes dos botões Voltar e Home.
+   ========================================================== */
+
+/* Impede ampliação exagerada dos botões */
+
 .skinHeader .headerBackButton,
 .skinHeader .headerHomeButton,
 .skinHeader .headerButton[is="emby-button"] {
     transform: none !important;
 }
+
+
+/* Mantém o tamanho original durante o foco */
 
 .skinHeader .headerBackButton:focus,
 .skinHeader .headerHomeButton:focus,
@@ -176,6 +345,9 @@
     outline: none !important;
 }
 
+
+/* Preserva o formato circular e evita cortes */
+
 .skinHeader .headerBackButton,
 .skinHeader .headerHomeButton {
     border-radius: 50% !important;
@@ -184,48 +356,7 @@
     box-sizing: border-box !important;
 }
 
-/* 12. Fundo dinâmico — aparência da camada criada pelo JS */
-.denyflix-dynamic-background {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    background: transparent;
-}
 
-.denyflix-dynamic-background__image {
-    position: absolute;
-    inset: -2%;
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    opacity: 0;
-    transform: scale(1.035);
-    filter: saturate(1.12) brightness(.58);
-    transition: opacity 1.2s ease-in-out, transform 6s ease, filter 1.2s ease;
-}
-
-.denyflix-dynamic-background__image.is-visible {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.denyflix-dynamic-background__shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(5,5,8,.72), rgba(5,5,8,.30) 55%, rgba(5,5,8,.62)), linear-gradient(0deg, rgba(5,5,8,.82), transparent 55%, rgba(5,5,8,.30));
-    backdrop-filter: blur(2px);
-}
-
-#reactRoot {
-    position: relative;
-    z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .denyflix-dynamic-background__image {
-        transition: opacity .2s linear;
-        transform: none;
-    }
-}
+/* ==========================================================
+   FIM DO CSS — DENYFLIX
+   ========================================================== */
