@@ -1,72 +1,1500 @@
 /*
- * DENYFLIX — XBOX NAVIGATION SIZE FIX
- * Complemento da correção anterior.
- * Cole este bloco DEPOIS de Denyflix_Xbox_Correcao.css.
- *
- * Aumenta as abas da barra superior sem aumentar o foco,
- * sem alterar o tamanho dos ícones circulares e sem deslocar a barra.
- */
+  ==============================================================
+  DENYFLIX — LIQUID GLASS XBOX
+  Jellyfin Web 10.11.11
 
-/* Dá mais altura útil à faixa de navegação. */
-.layout-tv .skinHeader .headerTabs,
-.layout-tv .skinHeader .emby-tabs {
-    min-height: 58px !important;
-    height: auto !important;
-    align-items: center !important;
+  VERSÃO COMPLETA — SUBSTITUIR O CSS ANTERIOR INTEIRO.
+
+  Direção visual:
+  - Liquid Glass preservado no cabeçalho, cartões, menus e painéis.
+  - Fundo da página inicial transparente para revelar o backdrop.
+  - Vermelho Denyflix como cor de identidade e seleção.
+  - Navegação superior mais alta e confortável no Xbox.
+  - Área da logo ampliada e protegida contra encolhimento.
+  - Foco de controle contido na geometria de cada elemento.
+  - Avatar de perfil compatível com imagem <img> ou background-image.
+  ============================================================== */
+
+
+/* ==============================================================
+   01. DESIGN TOKENS
+   ============================================================== */
+
+:root {
+    color-scheme: dark;
+
+    --df-black: #080808;
+    --df-background: transparent;
+    --df-surface: #111115;
+    --df-red: #E50914;
+    --df-red-hover: #F20D19;
+    --df-red-dark: #99000A;
+    --df-white: #FFFFFF;
+    --df-text: #F5F5F7;
+    --df-secondary: #D1D1D6;
+    --df-muted: #96969E;
+
+    /* Materiais Liquid Glass */
+    --df-glass-ultra: rgba(27, 27, 34, 0.48);
+    --df-glass-primary: rgba(29, 29, 37, 0.66);
+    --df-glass-secondary: rgba(32, 32, 40, 0.78);
+    --df-glass-card: rgba(24, 24, 30, 0.42);
+    --df-glass-control: rgba(255, 255, 255, 0.085);
+
+    /* Reflexos e bordas */
+    --df-reflection: rgba(255, 255, 255, 0.16);
+    --df-reflection-soft: rgba(255, 255, 255, 0.075);
+    --df-glass-border: rgba(255, 255, 255, 0.14);
+    --df-glass-border-strong: rgba(255, 255, 255, 0.23);
+
+    /* Desfoque */
+    --df-blur-ultra: 28px;
+    --df-blur-panel: 24px;
+    --df-blur-card: 18px;
+    --df-blur-control: 14px;
+
+    /* Sombras */
+    --df-shadow-deep:
+        0 20px 60px rgba(0, 0, 0, 0.42);
+
+    --df-shadow-glass:
+        0 12px 38px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.13);
+
+    --df-shadow-card:
+        0 10px 28px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+    --df-shadow-red:
+        0 0 0 2px rgba(229, 9, 20, 0.85),
+        0 0 24px rgba(229, 9, 20, 0.28);
+
+    /* Geometria */
+    --df-radius-small: 10px;
+    --df-radius-medium: 16px;
+    --df-radius-large: 22px;
+    --df-radius-xl: 28px;
+    --df-radius-pill: 999px;
+
+    /* Movimento */
+    --df-transition-fast: 160ms ease;
+    --df-transition-normal: 240ms cubic-bezier(.2, .8, .2, 1);
+    --df-transition-smooth: 380ms cubic-bezier(.22, 1, .36, 1);
+
+    --df-font:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    --jf-palette-primary-main: var(--df-red) !important;
+    --jf-palette-secondary-main: var(--df-red) !important;
+    --jf-palette-primary-dark: var(--df-red-dark) !important;
+    --jf-palette-secondary-dark: var(--df-red-dark) !important;
 }
 
-/* Abas maiores e mais legíveis na Home e nas Coleções. */
+
+/* ==============================================================
+   02. ATMOSFERA GLOBAL E FUNDO TRANSPARENTE
+   ============================================================== */
+
+html {
+    background: transparent !important;
+    scroll-behavior: smooth;
+}
+
+body,
+.skinBody,
+.mainAnimatedPage,
+.mainAnimatedPages,
+.page,
+.homePage {
+    background-color: transparent !important;
+    color: var(--df-text);
+    font-family: var(--df-font);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+  Não definir background-image:none no backgroundContainer:
+  o Jellyfin precisa manter ali o backdrop dinâmico da biblioteca.
+*/
+.backgroundContainer,
+.backgroundContainer.withBackdrop,
+.backdropImage {
+    background-color: transparent !important;
+}
+
+.backgroundContainer,
+.backgroundContainer.withBackdrop,
+.backdropImage {
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+
+.homePage,
+.homePage .sections,
+.homePage .section,
+.homePage .verticalSection,
+.homePage .emby-scroller,
+.homePage .itemsContainer,
+.homePage .sectionTitleContainer {
+    background-color: transparent !important;
+}
+
+h1, h2, h3, h4, h5, h6, .pageTitle {
+    color: var(--df-white);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+}
+
+.secondaryText,
+.fieldDescription,
+.secondary,
+.cardText-secondary {
+    color: var(--df-secondary) !important;
+}
+
+.muted,
+.dimText {
+    color: var(--df-muted) !important;
+}
+
+
+/* ==============================================================
+   03. BACKDROPS CINEMATOGRÁFICOS
+   ============================================================== */
+
+.backdropImage,
+.itemBackdrop,
+.detailPageWrapper,
+.detailPagePrimaryContainer {
+    background-color: transparent !important;
+}
+
+.backdropImage {
+    background-position: center top !important;
+    background-size: cover !important;
+    transition: opacity 700ms ease;
+}
+
+.detailPageWrapper {
+    position: relative;
+    isolation: isolate;
+}
+
+.detailPageWrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 8, 8, 0.94) 0%,
+            rgba(8, 8, 8, 0.68) 35%,
+            rgba(8, 8, 8, 0.12) 75%,
+            rgba(8, 8, 8, 0.38) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(8, 8, 8, 0.50) 0%,
+            rgba(8, 8, 8, 0.04) 65%
+        );
+}
+
+.itemBackdrop {
+    background-position: center 25% !important;
+    background-size: cover !important;
+}
+
+.detailPageContent,
+.detailPagePrimaryContent {
+    position: relative;
+    z-index: 1;
+}
+
+/* A Home não recebe camada escura sólida sobre o backdrop. */
+.homePage::before,
+.homePage::after,
+.homePage .sections::before,
+.homePage .sections::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* ==============================================================
+   04. HEADER — ULTRA LIQUID GLASS
+   ============================================================== */
+
+.MuiAppBar-root,
+.skinHeader {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255, 255, 255, 0.105) 0%,
+            rgba(255, 255, 255, 0.025) 32%,
+            transparent 72%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(35, 34, 43, 0.76),
+            rgba(10, 10, 15, 0.67)
+        ) !important;
+
+    -webkit-backdrop-filter:
+        blur(var(--df-blur-ultra)) saturate(190%);
+    backdrop-filter:
+        blur(var(--df-blur-ultra)) saturate(190%);
+
+    border-bottom: 1px solid var(--df-glass-border) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        inset 0 -1px 0 rgba(255,255,255,0.035),
+        0 10px 36px rgba(0,0,0,0.24) !important;
+
+    transition: background var(--df-transition-normal);
+}
+
+.skinHeader {
+    min-height: 112px !important;
+    box-sizing: border-box !important;
+}
+
+.skinHeader::after,
+.MuiAppBar-root::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.22),
+        transparent
+    );
+}
+
+.MuiToolbar-root,
+.headerTabs,
+.headerTop {
+    background: transparent !important;
+}
+
+.skinHeader .headerRight {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+}
+
+
+/* ==============================================================
+   05. LOGO — ÁREA PROTEGIDA E AMPLIADA PARA TV
+   ============================================================== */
+
+/*
+  Aumenta a área reservada à marca em relação ao limite de 8em
+  do CSS anterior. O flex-basis impede que a navegação comprima
+  o espaço da logo quando a largura disponível variar.
+*/
+
+.layout-tv .pageTitleWithDefaultLogo.pageTitleWithLogo {
+    display: block !important;
+
+    width: 10em !important;
+    min-width: 10em !important;
+    max-width: 10em !important;
+    flex: 0 0 10em !important;
+    flex-shrink: 0 !important;
+
+    height: 3.2em !important;
+    min-height: 3.2em !important;
+
+    background-size: contain !important;
+    background-position: left center !important;
+    background-repeat: no-repeat !important;
+}
+
+.layout-tv .MuiButton-startIcon {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+}
+
+.layout-tv .MuiButton-startIcon img,
+.layout-tv .pageTitleWithDefaultLogo img {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 10em !important;
+    max-height: 3.2em !important;
+    object-fit: contain !important;
+}
+
+/* Não permitir que a região esquerda comprima o título/logo. */
+.layout-tv .skinHeader .headerLeft,
+.layout-tv .skinHeader .pageTitleWithLogo {
+    flex-shrink: 0 !important;
+    min-width: max-content;
+}
+
+
+/* ==============================================================
+   06. NAVEGAÇÃO SUPERIOR — FLOATING GLASS, TAMANHO CONFORTÁVEL
+   ============================================================== */
+
+/*
+  A faixa recebe altura própria. Os botões têm área de foco
+  interna, sem outline externo, escala ou expansão.
+*/
+
+.layout-tv .skinHeader .headerTabs,
+.layout-tv .skinHeader .emby-tabs {
+    min-height: 68px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    overflow: visible !important;
+}
+
+.emby-tab-button,
+.headerButton,
+.headerBackButton,
+.headerHomeButton {
+    transition:
+        color var(--df-transition-fast),
+        background var(--df-transition-normal),
+        border-color var(--df-transition-normal),
+        box-shadow var(--df-transition-normal),
+        transform var(--df-transition-normal);
+}
+
+.emby-tab-button {
+    color: rgba(255,255,255,0.76) !important;
+    border-radius: var(--df-radius-pill) !important;
+}
+
 .layout-tv .skinHeader .emby-tab-button {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
 
-    height: 50px !important;
-    min-height: 50px !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
 
-    padding: 0 23px !important;
+    min-height: 54px !important;
+    height: 54px !important;
+
+    padding: 0 24px !important;
     margin: 0 4px !important;
 
-    font-size: 1.08em !important;
-    line-height: 1.2 !important;
+    box-sizing: border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--df-radius-pill) !important;
+
+    color: rgba(255,255,255,0.78) !important;
+    font-size: 1.06em !important;
     font-weight: 600 !important;
+    line-height: 1.15 !important;
     white-space: nowrap !important;
 
-    box-sizing: border-box !important;
+    background: rgba(255,255,255,0.025) !important;
+    transform: none !important;
+    scale: 1 !important;
+}
+
+.emby-tab-button-active {
+    color: var(--df-white) !important;
+    font-weight: 650 !important;
+}
+
+.layout-tv .skinHeader .emby-tab-button-active {
+    color: var(--df-white) !important;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.12),
+            rgba(255,255,255,0.035)
+        ) !important;
+    border-color: rgba(255,255,255,0.17) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        0 5px 16px rgba(0,0,0,0.16) !important;
+}
+
+.emby-tab-button-active::after {
+    background: var(--df-red) !important;
+    height: 3px !important;
+    border-radius: 3px;
+    box-shadow: 0 0 12px rgba(229,9,20,0.40);
+}
+
+.layout-tv .skinHeader .emby-tab-button-active::after {
+    left: 22% !important;
+    right: 22% !important;
+    bottom: 4px !important;
+    width: auto !important;
+    height: 3px !important;
     border-radius: 999px !important;
 }
 
-/* Mantém o foco rigorosamente dentro da nova dimensão da aba. */
+/* Hover de mouse, sem modificar o tamanho físico do botão. */
+.emby-tab-button:hover,
+.headerButton:hover {
+    color: var(--df-white) !important;
+    background: rgba(255,255,255,0.075) !important;
+}
+
+/* Foco do controle remoto: vermelho Denyflix contido na aba. */
 .layout-tv .skinHeader .emby-tab-button:focus,
 .layout-tv .skinHeader .emby-tab-button:focus-visible,
 .layout-tv .skinHeader .emby-tab-button.show-focus {
-    height: 50px !important;
-    min-height: 50px !important;
-    padding: 0 23px !important;
+    color: var(--df-white) !important;
 
+    min-height: 54px !important;
+    height: 54px !important;
+    padding: 0 24px !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(229,9,20,0.20),
+            rgba(229,9,20,0.09)
+        ) !important;
+
+    border: 1px solid rgba(229,9,20,0.92) !important;
     outline: none !important;
     outline-offset: 0 !important;
-    transform: none !important;
-    scale: 1 !important;
 
     box-shadow:
-        inset 0 0 0 1px rgba(229, 9, 20, 0.9),
-        inset 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
+        inset 0 0 0 1px rgba(229,9,20,0.72),
+        inset 0 0 0 4px rgba(255,255,255,0.075),
+        0 4px 14px rgba(0,0,0,0.18) !important;
+
+    transform: none !important;
+    scale: 1 !important;
 }
 
-/* Indicador da aba ativa continua discreto e dentro do botão. */
-.layout-tv .skinHeader .emby-tab-button-active::after {
-    bottom: 4px !important;
-    left: 20% !important;
-    right: 20% !important;
-    height: 2px !important;
+/* Foco de mouse e controle nos botões circulares do cabeçalho. */
+.layout-tv .skinHeader .headerButton,
+.layout-tv .skinHeader .headerBackButton,
+.layout-tv .skinHeader .headerHomeButton,
+.layout-tv .skinHeader .paper-icon-button-light {
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+    scale: 1 !important;
 }
 
-/* Evita que a faixa force os itens para fora do cabeçalho. */
-.layout-tv .skinHeader .headerTabs,
-.layout-tv .skinHeader .emby-tabs {
-    max-width: 100% !important;
+.layout-tv .skinHeader .headerButton:focus,
+.layout-tv .skinHeader .headerButton:focus-visible,
+.layout-tv .skinHeader .headerBackButton:focus,
+.layout-tv .skinHeader .headerHomeButton:focus,
+.layout-tv .skinHeader .paper-icon-button-light:focus,
+.layout-tv .skinHeader .paper-icon-button-light:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow:
+        inset 0 0 0 2px var(--df-red),
+        inset 0 0 0 4px rgba(255,255,255,0.10) !important;
+    transform: none !important;
+    scale: 1 !important;
+}
+
+
+/* ==============================================================
+   07. SISTEMA DE MATERIAIS — LIQUID GLASS
+   ============================================================== */
+
+.dialog,
+.paperList,
+.MuiPopover-paper,
+.MuiMenu-paper,
+.MuiDialog-paper,
+.MuiDrawer-paper,
+.actionSheet,
+.formDialogHeader,
+.formDialogFooter {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.105),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(37,37,46,0.90),
+            rgba(14,14,19,0.91)
+        ) !important;
+
+    -webkit-backdrop-filter:
+        blur(var(--df-blur-panel)) saturate(170%);
+    backdrop-filter:
+        blur(var(--df-blur-panel)) saturate(170%);
+
+    border: 1px solid var(--df-glass-border) !important;
+    border-radius: var(--df-radius-large) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.14),
+        inset 0 -1px 0 rgba(255,255,255,0.035),
+        0 18px 55px rgba(0,0,0,0.42) !important;
+}
+
+.dialog::before,
+.MuiDialog-paper::before,
+.MuiPopover-paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 5%;
+    width: 90%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.24),
+        transparent
+    );
+}
+
+.paperList,
+.listItem,
+.MuiList-root {
+    color: var(--df-text);
+}
+
+
+/* ==============================================================
+   08. CARDS, CAPAS E POSTERS
+   ============================================================== */
+
+.cardBox.visualCardBox,
+.visualCardBox {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.105),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(31,31,38,0.56),
+            rgba(12,12,17,0.68)
+        ) !important;
+
+    border: 1px solid rgba(255,255,255,0.14) !important;
+    border-radius: var(--df-radius-medium) !important;
+    box-shadow: var(--df-shadow-card) !important;
+    overflow: hidden;
+
+    transition:
+        transform var(--df-transition-smooth),
+        border-color var(--df-transition-normal),
+        box-shadow var(--df-transition-normal);
+}
+
+.visualCardBox::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.13),
+            transparent 25%,
+            transparent 72%,
+            rgba(255,255,255,0.025)
+        );
+
+    opacity: 0.55;
+    transition: opacity var(--df-transition-normal);
+}
+
+.cardImageContainer,
+.cardContent,
+.cardImageContainer img,
+.cardImage {
+    border-radius: inherit;
+}
+
+.cardImage,
+.cardImageContainer img {
+    object-fit: cover;
+}
+
+.cardText,
+.cardText-first {
+    color: var(--df-white) !important;
+    font-weight: 550;
+}
+
+.cardText-secondary {
+    color: var(--df-secondary) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .visualCardBox,
+    .visualCardBox:hover {
+        transform: translateY(-5px);
+        border-color: rgba(255,255,255,0.30) !important;
+        box-shadow:
+            0 18px 38px rgba(0,0,0,0.38),
+            inset 0 1px 0 rgba(255,255,255,0.19) !important;
+    }
+
+    .visualCardBox:hover::before {
+        opacity: 1;
+    }
+}
+
+.cardOverlayButton {
+    background: rgba(10,10,14,0.68) !important;
+    color: white !important;
+}
+
+/* Xbox: cartões sem escala, com foco interno consistente. */
+.layout-tv .card {
+    position: relative !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+.layout-tv .cardBox,
+.layout-tv .cardBox.visualCardBox,
+.layout-tv .visualCardBox,
+.layout-tv .cardScalable {
+    box-sizing: border-box !important;
+    transform: none !important;
+    scale: 1 !important;
+}
+
+.layout-tv .cardBox.visualCardBox,
+.layout-tv .visualCardBox {
+    overflow: hidden !important;
+    border-radius: var(--df-radius-medium) !important;
+}
+
+.card:focus,
+.card:focus-visible,
+.card:focus-within,
+.card.show-focus {
+    outline: none !important;
+}
+
+.card:focus .cardBox,
+.card:focus-visible .cardBox,
+.card:focus-within .cardBox,
+.card.show-focus .cardBox,
+.card:focus .visualCardBox,
+.card:focus-visible .visualCardBox,
+.card:focus-within .visualCardBox,
+.card.show-focus .visualCardBox {
+    border-color: rgba(255,255,255,0.78) !important;
+    box-shadow:
+        inset 0 0 0 2px var(--df-red),
+        inset 0 0 0 4px rgba(255,255,255,0.13),
+        0 8px 24px rgba(0,0,0,0.34) !important;
+    transform: none !important;
+    scale: 1 !important;
+}
+
+.card:focus,
+.card:focus-visible,
+.card:focus-within,
+.card.show-focus {
+    z-index: 4 !important;
+}
+
+.card:not(:focus) .visualCardBox {
+    box-shadow: var(--df-shadow-card) !important;
+}
+
+
+/* ==============================================================
+   09. HOME, BIBLIOTECAS E COLEÇÕES
+   ============================================================== */
+
+.homePage .sectionTitle,
+.homePage .sectionTitleContainer {
+    color: var(--df-white);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+}
+
+.homePage .emby-scroller {
+    scrollbar-width: none;
+}
+
+.homePage .emby-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+.homePage .sectionTitle {
+    margin-bottom: 0.55em;
+}
+
+.homePage .resumeSection .cardBox,
+.homePage .nextUpSection .cardBox {
+    border-radius: var(--df-radius-medium);
+}
+
+.homePage .section {
+    margin-bottom: 2.2em;
+}
+
+.itemsContainer,
+.itemsContainer .itemsContainer,
+.verticalSection {
+    background: transparent !important;
+}
+
+.itemsContainer .cardBox {
+    border-radius: var(--df-radius-medium);
+}
+
+.sectionTitle,
+.sectionTitleText {
+    color: var(--df-white) !important;
+}
+
+.listItem {
+    border-radius: var(--df-radius-medium);
+    transition:
+        background var(--df-transition-normal),
+        border-color var(--df-transition-normal);
+}
+
+.listItem:hover {
+    background: rgba(255,255,255,0.055) !important;
+}
+
+.listItem:focus,
+.listItem:focus-visible,
+.listItem:focus-within,
+.listItem.show-focus {
+    outline: none !important;
+    border-radius: var(--df-radius-medium) !important;
+    box-shadow:
+        inset 0 0 0 2px var(--df-red),
+        inset 0 0 0 4px rgba(255,255,255,0.10) !important;
+}
+
+
+/* ==============================================================
+   10. DETALHES DE ITENS
+   ============================================================== */
+
+.detailPageWrapper .detailPagePrimaryContainer {
+    background: transparent !important;
+}
+
+.detailPageWrapper .itemName,
+.detailPageWrapper .nameContainer h1 {
+    color: var(--df-white);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+}
+
+.detailPageWrapper .overview {
+    color: rgba(255,255,255,0.88);
+    line-height: 1.7;
+    max-width: 850px;
+}
+
+.detailPageWrapper .itemMiscInfo,
+.detailPageWrapper .itemGenres,
+.detailPageWrapper .mediaInfoItem {
+    color: var(--df-secondary);
+}
+
+.detailPageWrapper .mainDetailButtons .emby-button {
+    border-radius: var(--df-radius-pill);
+    margin-right: 0.5em;
+}
+
+.detailImageContainer img {
+    object-fit: contain;
+    border-radius: var(--df-radius-medium);
+    box-shadow: var(--df-shadow-deep);
+}
+
+
+/* ==============================================================
+   11. BOTÕES E CONTROLES
+   ============================================================== */
+
+.emby-button,
+.MuiButton-root,
+.raised,
+.button-submit {
+    border-radius: var(--df-radius-pill) !important;
+    transition:
+        background var(--df-transition-normal),
+        border-color var(--df-transition-normal),
+        box-shadow var(--df-transition-normal),
+        transform var(--df-transition-fast);
+}
+
+.button-submit,
+.button-accent,
+.raised.button-submit {
+    background: linear-gradient(
+        135deg,
+        var(--df-red-hover),
+        var(--df-red-dark)
+    ) !important;
+
+    color: white !important;
+    border: 1px solid rgba(255,255,255,0.16) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        0 5px 18px rgba(229,9,20,0.22) !important;
+}
+
+.emby-button:not(.button-submit):not(.button-accent),
+.MuiButton-outlined {
+    background: rgba(255,255,255,0.065);
+    border: 1px solid rgba(255,255,255,0.13);
+    color: var(--df-white);
+}
+
+@media (hover: hover) {
+    .emby-button:hover,
+    .MuiButton-root:hover {
+        filter: brightness(1.12);
+    }
+}
+
+.paper-icon-button-light,
+.headerButton,
+.MuiIconButton-root {
+    color: var(--df-white) !important;
+    transition: all var(--df-transition-normal);
+}
+
+.skinHeader .headerButton,
+.skinHeader .paper-icon-button-light,
+.MuiAppBar-root .MuiIconButton-root {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.17),
+            rgba(255,255,255,0.035)
+        ) !important;
+
+    border: 1px solid var(--df-glass-border-strong) !important;
+    border-radius: 50% !important;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.18),
+        0 4px 14px rgba(0,0,0,0.20) !important;
+}
+
+.headerButton svg,
+.MuiIconButton-root svg {
+    color: white;
+    fill: currentColor;
+}
+
+/* Foco genérico de controle: contorno interno, sem escala. */
+.layout-tv .emby-button,
+.layout-tv .headerButton,
+.layout-tv .headerBackButton,
+.layout-tv .headerHomeButton,
+.layout-tv .paper-icon-button-light,
+.layout-tv .MuiButton-root,
+.layout-tv .MuiIconButton-root {
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+    scale: 1 !important;
+}
+
+.layout-tv .emby-button:focus,
+.layout-tv .emby-button:focus-visible,
+.layout-tv .emby-button.show-focus,
+.layout-tv .headerButton:focus,
+.layout-tv .headerButton:focus-visible,
+.layout-tv .headerButton.show-focus,
+.layout-tv .headerBackButton:focus,
+.layout-tv .headerHomeButton:focus,
+.layout-tv .paper-icon-button-light:focus,
+.layout-tv .paper-icon-button-light:focus-visible,
+.layout-tv .MuiButton-root.Mui-focusVisible,
+.layout-tv .MuiIconButton-root.Mui-focusVisible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    border-color: rgba(255,255,255,0.72) !important;
+    box-shadow:
+        inset 0 0 0 2px var(--df-red),
+        inset 0 0 0 4px rgba(255,255,255,0.10) !important;
+    transform: none !important;
+    scale: 1 !important;
+}
+
+
+/* ==============================================================
+   12. BUSCA E FORMULÁRIOS
+   ============================================================== */
+
+.emby-input,
+.emby-textarea,
+.emby-select,
+.MuiInputBase-root,
+.MuiOutlinedInput-root {
+    color: var(--df-white) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.065),
+            rgba(255,255,255,0.025)
+        ) !important;
+
+    border: 1px solid rgba(255,255,255,0.14) !important;
+    border-radius: var(--df-radius-small) !important;
+
+    transition:
+        border-color var(--df-transition-normal),
+        box-shadow var(--df-transition-normal);
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus,
+.MuiOutlinedInput-root.Mui-focused {
+    border-color: var(--df-red) !important;
+    box-shadow: 0 0 0 2px rgba(229,9,20,0.20) !important;
+}
+
+.emby-input::placeholder,
+.emby-textarea::placeholder {
+    color: rgba(255,255,255,0.45);
+}
+
+.searchFields,
+.searchFieldsContainer {
+    background: transparent;
+}
+
+.emby-checkbox:checked + span,
+.emby-radio:checked + span {
+    color: var(--df-red);
+}
+
+.emby-checkbox:checked,
+.emby-radio:checked {
+    accent-color: var(--df-red);
+}
+
+
+/* ==============================================================
+   13. DIÁLOGOS, MENUS E NOTIFICAÇÕES
+   ============================================================== */
+
+.dialog,
+.formDialog,
+.dialogContainer,
+.actionSheet {
+    color: var(--df-text);
+}
+
+.dialog h1,
+.dialog h2,
+.formDialogHeader {
+    color: var(--df-white);
+}
+
+.actionSheetMenuItem,
+.listItem,
+.MuiMenuItem-root {
+    color: var(--df-text) !important;
+    transition: background var(--df-transition-fast);
+}
+
+.actionSheetMenuItem:hover,
+.MuiMenuItem-root:hover {
+    background: rgba(255,255,255,0.075) !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background: rgba(229,9,20,0.18) !important;
+}
+
+.toast,
+.notification {
+    background: rgba(24,24,31,0.90) !important;
+    color: var(--df-white) !important;
+    border: 1px solid var(--df-glass-border) !important;
+    border-radius: var(--df-radius-medium) !important;
+    box-shadow: var(--df-shadow-glass) !important;
+}
+
+
+/* ==============================================================
+   14. PLAYER DE VÍDEO
+   ============================================================== */
+
+/* Preto é intencional apenas atrás do vídeo. */
+.videoPlayerContainer,
+.videoPlayerContainer video,
+.htmlvideoplayer {
+    background: #000 !important;
+}
+
+.videoOsdBottom,
+.videoOsdTop,
+.osdControls,
+.nowPlayingBar {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(5,5,8,0.94),
+            rgba(10,10,15,0.58),
+            transparent
+        ) !important;
+}
+
+.videoOsdBottom .paper-icon-button-light,
+.videoOsdTop .paper-icon-button-light,
+.osdControls .paper-icon-button-light {
+    color: white !important;
+    border-radius: var(--df-radius-pill);
+    transition: all var(--df-transition-normal);
+}
+
+.videoOsdBottom .paper-icon-button-light:focus-visible,
+.videoOsdTop .paper-icon-button-light:focus-visible {
+    background: rgba(229,9,20,0.30) !important;
+    box-shadow: var(--df-shadow-red);
+}
+
+.videoOsdTitle,
+.videoOsdHeader {
+    color: var(--df-white) !important;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+}
+
+.videoOsdBottom .sliderBubble,
+.osdControls .sliderBubble {
+    background: var(--df-red) !important;
+}
+
+
+/* ==============================================================
+   15. PROGRESSO E SELEÇÃO
+   ============================================================== */
+
+.itemProgressBarForeground,
+.mdl-slider-background-flex,
+.mdl-slider-background-lower {
+    background: var(--df-red) !important;
+}
+
+.itemProgressBar {
+    background: rgba(255,255,255,0.20) !important;
+    border-radius: var(--df-radius-pill);
+    overflow: hidden;
+}
+
+.emby-slider {
+    accent-color: var(--df-red);
+}
+
+.emby-slider::-webkit-slider-thumb,
+.emby-slider::-moz-range-thumb {
+    background: var(--df-red);
+}
+
+.selected,
+.selectedMediaFolder {
+    border-color: var(--df-red) !important;
+}
+
+
+/* ==============================================================
+   16. PERFIL DO USUÁRIO E LOGIN
+   ============================================================== */
+
+.skinHeader .headerRight {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+}
+
+.skinHeader .headerUserButton {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 2.9em !important;
+    width: 2.9em !important;
+    min-width: 2.9em !important;
+    height: 2.9em !important;
+    min-height: 2.9em !important;
+
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    background: transparent !important;
     box-sizing: border-box !important;
 }
 
-/* FIM — NAVIGATION SIZE FIX */
+/* Avatar renderizado como imagem HTML. */
+.skinHeader .headerUserButton img,
+.skinHeader .headerUserButton .headerUserButtonImage img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 50% !important;
+}
+
+/* Avatar renderizado por background-image pelo Jellyfin. */
+.skinHeader .headerUserButtonImage {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    background-color: transparent !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    border-radius: 50% !important;
+}
+
+.layout-tv .skinHeader .headerUserButton:focus,
+.layout-tv .skinHeader .headerUserButton:focus-visible,
+.layout-tv .skinHeader .headerUserButton.show-focus {
+    outline: none !important;
+    border-radius: 50% !important;
+    box-shadow:
+        inset 0 0 0 2px var(--df-red),
+        inset 0 0 0 4px rgba(255,255,255,0.12) !important;
+}
+
+.cardContent .cardImageContainer {
+    border-radius: var(--df-radius-medium);
+}
+
+#loginPage,
+#loginPage .readOnlyContent {
+    background-color: transparent !important;
+}
+
+#loginPage .visualCardBox {
+    background: var(--df-glass-primary) !important;
+}
+
+
+/* ==============================================================
+   17. DASHBOARD E CONFIGURAÇÕES
+   ============================================================== */
+
+.dashboardDocument,
+.dashboardPage,
+.dashboardContent {
+    background: transparent !important;
+}
+
+.dashboardContent .paperList,
+.dashboardContent .listItem {
+    border-radius: var(--df-radius-medium);
+}
+
+.dashboardContent .sectionTitle {
+    color: var(--df-white);
+}
+
+.settingsPage,
+.settingsPage .content-primary {
+    background: transparent !important;
+}
+
+.dashboardMenu {
+    background: rgba(18,18,24,0.75) !important;
+    border-right: 1px solid var(--df-glass-border);
+}
+
+.dashboardMenu .listItem-selected {
+    background: rgba(229,9,20,0.16) !important;
+    border-left: 3px solid var(--df-red);
+}
+
+.dashboardContent .cardBox {
+    border-radius: var(--df-radius-medium);
+}
+
+
+/* ==============================================================
+   18. RESPONSIVIDADE
+   ============================================================== */
+
+@media (min-width: 1200px) {
+    .page {
+        padding-bottom: 2em;
+    }
+
+    .sectionTitle {
+        font-size: 1.55em;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --df-blur-ultra: 22px;
+        --df-blur-panel: 18px;
+        --df-blur-card: 12px;
+    }
+
+    .detailPageWrapper::before {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(8,8,8,0.98),
+                rgba(8,8,8,0.52),
+                rgba(8,8,8,0.38)
+            );
+    }
+
+    .layout-tv .pageTitleWithDefaultLogo.pageTitleWithLogo {
+        width: 9em !important;
+        min-width: 9em !important;
+        max-width: 9em !important;
+        flex-basis: 9em !important;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --df-radius-large: 18px;
+        --df-radius-medium: 13px;
+    }
+
+    .skinHeader {
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+    }
+
+    .detailPageWrapper .overview {
+        line-height: 1.55;
+    }
+
+    .visualCardBox {
+        border-radius: 12px !important;
+    }
+
+    .sectionTitle {
+        font-size: 1.2em;
+    }
+}
+
+
+/* ==============================================================
+   19. XBOX / TV — GEOMETRIA, FOCO E ESPAÇAMENTO
+   ============================================================== */
+
+.layout-tv {
+    --df-focus-size: 2px;
+}
+
+/* Não deixar o foco ser recortado pela faixa do cabeçalho. */
+.layout-tv .skinHeader,
+.layout-tv .skinHeader .headerTop,
+.layout-tv .skinHeader .headerTabs,
+.layout-tv .skinHeader .headerRight {
+    overflow: visible !important;
+}
+
+/* Dimensões estáveis dos controles de TV. */
+.layout-tv .emby-button {
+    min-height: 44px;
+}
+
+.layout-tv .sectionTitle {
+    font-size: 1.5em;
+}
+
+/* Evita outline global grande em qualquer item da barra. */
+.layout-tv .skinHeader :focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+/* Botões de retorno e home permanecem circulares e sem escala. */
+.skinHeader .headerBackButton,
+.skinHeader .headerHomeButton {
+    transform: none !important;
+    scale: 1 !important;
+    border-radius: 50% !important;
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Scrollers mantêm espaço para navegação por controle. */
+.layout-tv .emby-scroller,
+.layout-tv .scrollSlider,
+.layout-tv .itemsContainer {
+    scroll-padding: 12px;
+}
+
+
+/* ==============================================================
+   20. ACESSIBILIDADE E PERFORMANCE
+   ============================================================== */
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .skinHeader,
+    .dialog,
+    .paperList,
+    .MuiPopover-paper,
+    .MuiMenu-paper,
+    .MuiDialog-paper,
+    .MuiDrawer-paper {
+        background-color: rgba(17,17,23,0.94) !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .skinHeader,
+    .dialog,
+    .paperList,
+    .MuiPopover-paper,
+    .MuiMenu-paper,
+    .MuiDialog-paper {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-color: rgba(17,17,22,0.97) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (hover: none) {
+    .visualCardBox {
+        transition: border-color var(--df-transition-fast);
+    }
+
+    .visualCardBox:hover {
+        transform: none !important;
+    }
+}
+
+
+/* ==============================================================
+   21. ACABAMENTO E COMPATIBILIDADE JELLYFIN 10.11.11
+   ============================================================== */
+
+.cardImageContainer,
+.cardImage,
+.itemImage,
+.detailImageContainer img {
+    max-width: 100%;
+}
+
+.cardImage {
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.videoPlayerContainer video {
+    transform: none !important;
+}
+
+.skinHeader .headerRight {
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+}
+
+.mainAnimatedPage,
+.page,
+.skinBody {
+    position: relative;
+}
+
+.skinHeader .headerButton:focus-visible,
+.skinHeader .paper-icon-button-light:focus-visible {
+    background: rgba(229,9,20,0.25) !important;
+    border-color: var(--df-red) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.18),
+        inset 0 0 0 2px var(--df-red) !important;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.025);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.20);
+    border-radius: var(--df-radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(229,9,20,0.72);
+}
+
+::selection {
+    color: white;
+    background: rgba(229,9,20,0.72);
+}
+
+
+/* ==============================================================
+   FIM — DENYFLIX LIQUID GLASS XBOX
+   ============================================================== */
