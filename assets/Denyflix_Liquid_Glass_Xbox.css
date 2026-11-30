@@ -37,7 +37,7 @@
 
     /* Denyflix palette */
     --df-black: #080808;
-    --df-background: #0B0B0D;
+    --df-background: transparent;
     --df-surface: #111115;
     --df-red: #E50914;
     --df-red-hover: #F20D19;
@@ -117,13 +117,14 @@
    ============================================================ */
 
 html {
-    background: var(--df-background) !important;
+    background: transparent !important;
     scroll-behavior: smooth;
 }
 
 body,
 .backgroundContainer {
-    background-color: var(--df-background) !important;
+    background-color: transparent !important;
+    background: transparent !important;
     color: var(--df-text);
     font-family: var(--df-font);
 }
