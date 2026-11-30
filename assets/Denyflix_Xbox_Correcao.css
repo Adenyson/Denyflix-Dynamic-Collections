@@ -1,0 +1,262 @@
+/*
+ * DENYFLIX — XBOX FIX PACK
+ * Jellyfin Web 10.11.11
+ * Cole este bloco NO FINAL do CSS Denyflix_Liquid_Glass_Xbox.css.
+ *
+ * Corrige:
+ * 1. Fundo transparente na página inicial, sem camada preta opaca.
+ * 2. Avatar do usuário no cabeçalho (img ou background-image).
+ * 3. Foco da navegação superior contido na própria área do botão.
+ */
+
+/* ============================================================
+   1. FUNDO TRANSPARENTE — PRESERVAR BACKDROP DO JELLYFIN
+   ============================================================ */
+
+html,
+body,
+.skinBody,
+.mainAnimatedPage,
+.mainAnimatedPages,
+.page,
+.homePage,
+.homePage .sections,
+.homePage .section,
+.homePage .verticalSection,
+.homePage .emby-scroller,
+.homePage .itemsContainer,
+.homePage .sectionTitleContainer,
+.homePage .sectionTitle {
+    background-color: transparent !important;
+    background-image: none;
+}
+
+/* O container de fundo deve continuar podendo exibir o backdrop. */
+.backgroundContainer,
+.backgroundContainer.withBackdrop,
+.backdropImage {
+    background-color: transparent !important;
+}
+
+/* Evita pseudo-elementos que possam cobrir o backdrop na Home. */
+.homePage::before,
+.homePage::after,
+.homePage .sections::before,
+.homePage .sections::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Remove painéis sólidos introduzidos por regras genéricas. */
+.homePage .section,
+.homePage .verticalSection,
+.homePage .emby-scroller,
+.homePage .itemsContainer {
+    background: transparent !important;
+}
+
+/* Não aplicar esta transparência ao player de vídeo. */
+.videoPlayerContainer,
+.videoPlayerContainer video,
+.htmlvideoplayer {
+    background: #000 !important;
+}
+
+/* ============================================================
+   2. AVATAR — FOTO REAL DO PERFIL NO CABEÇALHO
+   ============================================================ */
+
+.skinHeader .headerRight {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+}
+
+.skinHeader .headerUserButton {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+
+    flex: 0 0 2.8em !important;
+    width: 2.8em !important;
+    min-width: 2.8em !important;
+    height: 2.8em !important;
+    min-height: 2.8em !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+
+/* Jellyfin pode renderizar o avatar como <img>. */
+.skinHeader .headerUserButton img,
+.skinHeader .headerUserButton .headerUserButtonImage img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 50% !important;
+}
+
+/* Jellyfin também pode usar um elemento com background-image. */
+.skinHeader .headerUserButtonImage {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    background-color: transparent !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    border-radius: 50% !important;
+}
+
+/* Não esconder nem substituir a imagem real por um fundo artificial. */
+.skinHeader .headerUserButton,
+.skinHeader .headerUserButtonImage {
+    color: transparent;
+}
+
+/* Foco do avatar permanece circular e dentro do próprio botão. */
+.skinHeader .headerUserButton:focus,
+.skinHeader .headerUserButton:focus-visible,
+.skinHeader .headerUserButton.show-focus {
+    outline: none !important;
+    border-radius: 50% !important;
+    box-shadow:
+        inset 0 0 0 2px #E50914,
+        inset 0 0 0 4px rgba(255,255,255,0.12) !important;
+    transform: none !important;
+    scale: 1 !important;
+}
+
+/* ============================================================
+   3. BARRA SUPERIOR — FOCO CONTIDO NA ÁREA DO ITEM
+   ============================================================ */
+
+/* Impede transformações herdadas que ampliam o foco no Xbox. */
+.layout-tv .skinHeader .emby-tab-button,
+.layout-tv .skinHeader .headerButton,
+.layout-tv .skinHeader .headerBackButton,
+.layout-tv .skinHeader .headerHomeButton,
+.layout-tv .skinHeader .paper-icon-button-light {
+    position: relative !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+
+    transform: none !important;
+    scale: 1 !important;
+
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+/* Área de navegação: dimensões estáveis. */
+.layout-tv .skinHeader .emby-tab-button {
+    min-height: 42px !important;
+    height: 42px !important;
+
+    padding: 0 16px !important;
+    margin: 0 2px !important;
+
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+
+    overflow: hidden !important;
+    background-clip: padding-box !important;
+}
+
+/* Foco da aba: anel interno, sem outline externo ou expansão. */
+.layout-tv .skinHeader .emby-tab-button:focus,
+.layout-tv .skinHeader .emby-tab-button:focus-visible,
+.layout-tv .skinHeader .emby-tab-button.show-focus {
+    color: #FFFFFF !important;
+    background: rgba(229, 9, 20, 0.16) !important;
+
+    border-color: rgba(229, 9, 20, 0.85) !important;
+
+    outline: none !important;
+    outline-offset: 0 !important;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(229, 9, 20, 0.85),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.07) !important;
+
+    transform: none !important;
+    scale: 1 !important;
+}
+
+/* O indicador da aba ativa não deve alterar a geometria do foco. */
+.layout-tv .skinHeader .emby-tab-button-active::after {
+    left: 18% !important;
+    right: 18% !important;
+    bottom: 3px !important;
+
+    width: auto !important;
+    height: 2px !important;
+
+    border-radius: 999px !important;
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.35) !important;
+}
+
+/* Botões circulares do cabeçalho mantêm exatamente seu tamanho. */
+.layout-tv .skinHeader .headerButton,
+.layout-tv .skinHeader .headerBackButton,
+.layout-tv .skinHeader .headerHomeButton,
+.layout-tv .skinHeader .paper-icon-button-light {
+    overflow: hidden !important;
+    border-radius: 50% !important;
+}
+
+/* Foco interno também nos botões de ícone. */
+.layout-tv .skinHeader .headerButton:focus,
+.layout-tv .skinHeader .headerButton:focus-visible,
+.layout-tv .skinHeader .headerBackButton:focus,
+.layout-tv .skinHeader .headerHomeButton:focus,
+.layout-tv .skinHeader .paper-icon-button-light:focus,
+.layout-tv .skinHeader .paper-icon-button-light:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+
+    box-shadow:
+        inset 0 0 0 2px #E50914,
+        inset 0 0 0 4px rgba(255,255,255,0.09) !important;
+
+    transform: none !important;
+    scale: 1 !important;
+}
+
+/* A barra não deve cortar o foco dos itens nem permitir expansão. */
+.layout-tv .skinHeader,
+.layout-tv .skinHeader .headerTabs,
+.layout-tv .skinHeader .headerTop,
+.layout-tv .skinHeader .headerRight {
+    overflow: visible !important;
+}
+
+/* Evita que regras globais de foco voltem a criar contorno externo. */
+.layout-tv .skinHeader :focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+/* ============================================================
+   FIM — DENYFLIX XBOX FIX PACK
+   ============================================================ */
