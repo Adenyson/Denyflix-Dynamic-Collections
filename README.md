@@ -27,6 +27,8 @@ LICENSE
 ## Instalação do CSS
 Faça backup do CSS atual, copie `assets/Denyflix.css` para o campo CSS personalizado do Jellyfin e salve.
 
+@import url("https://cdn.jsdelivr.net/gh/Adenyson/Denyflix-Dynamic-Collections@main/assets/Denyflix.css");
+
 ## JavaScript e compatibilidade
 O arquivo JS é um script de cliente para Jellyfin Web, **não** um plugin .NET de servidor. Não o copie para a pasta `plugins`. É necessário carregá-lo pelo cliente web após a inicialização do Jellyfin. Consulte `docs/INSTALACAO.md`.
 
