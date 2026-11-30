@@ -267,11 +267,6 @@ h1, h2, h3, h4, h5, h6, .pageTitle {
     transition: background var(--df-transition-normal);
 }
 
-.skinHeader {
-    min-height: 112px !important;
-    box-sizing: border-box !important;
-}
-
 .skinHeader::after,
 .MuiAppBar-root::after {
     content: "";
@@ -304,75 +299,38 @@ h1, h2, h3, h4, h5, h6, .pageTitle {
 
 
 /* ==============================================================
-   05. LOGO — ÁREA PROTEGIDA E AMPLIADA PARA TV
+   05. LOGO DENYFLIX — DIMENSÕES ORIGINAIS DO TEMA
+   Restaurado conforme a versão Xbox anterior aos ajustes de hoje.
+   Não aumenta nem reduz a área reservada pelo layout original.
    ============================================================== */
 
-/*
-  Aumenta a área reservada à marca em relação ao limite de 8em
-  do CSS anterior. O flex-basis impede que a navegação comprima
-  o espaço da logo quando a largura disponível variar.
-*/
-
 .layout-tv .pageTitleWithDefaultLogo.pageTitleWithLogo {
-    display: block !important;
-
-    width: 10em !important;
-    min-width: 10em !important;
-    max-width: 10em !important;
-    flex: 0 0 10em !important;
-    flex-shrink: 0 !important;
-
-    height: 3.2em !important;
-    min-height: 3.2em !important;
+    width: 8em !important;
+    min-width: 8em !important;
+    max-width: 8em !important;
+    height: 2.8em !important;
 
     background-size: contain !important;
     background-position: left center !important;
     background-repeat: no-repeat !important;
-}
 
-.layout-tv .MuiButton-startIcon {
-    flex: 0 0 auto !important;
     flex-shrink: 0 !important;
 }
 
-.layout-tv .MuiButton-startIcon img,
-.layout-tv .pageTitleWithDefaultLogo img {
-    display: block !important;
+.layout-tv .MuiButton-startIcon img {
+    max-width: 8em !important;
+    max-height: 2.8em !important;
     width: auto !important;
     height: auto !important;
-    max-width: 10em !important;
-    max-height: 3.2em !important;
     object-fit: contain !important;
-}
-
-/* Não permitir que a região esquerda comprima o título/logo. */
-.layout-tv .skinHeader .headerLeft,
-.layout-tv .skinHeader .pageTitleWithLogo {
-    flex-shrink: 0 !important;
-    min-width: max-content;
 }
 
 
 /* ==============================================================
-   06. NAVEGAÇÃO SUPERIOR — FLOATING GLASS, TAMANHO CONFORTÁVEL
+   06. NAVEGAÇÃO — GEOMETRIA ORIGINAL + MATERIAL LIQUID GLASS
+   A geometria volta ao padrão anterior: sem altura fixa, sem
+   padding ou margem forçados. O mínimo de TV é 44px.
    ============================================================== */
-
-/*
-  A faixa recebe altura própria. Os botões têm área de foco
-  interna, sem outline externo, escala ou expansão.
-*/
-
-.layout-tv .skinHeader .headerTabs,
-.layout-tv .skinHeader .emby-tabs {
-    min-height: 68px !important;
-    height: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    box-sizing: border-box !important;
-    padding-top: 7px !important;
-    padding-bottom: 7px !important;
-    overflow: visible !important;
-}
 
 .emby-tab-button,
 .headerButton,
@@ -387,37 +345,9 @@ h1, h2, h3, h4, h5, h6, .pageTitle {
 }
 
 .emby-tab-button {
-    color: rgba(255,255,255,0.76) !important;
+    color: rgba(255,255,255,0.70) !important;
     border-radius: var(--df-radius-pill) !important;
-}
-
-.layout-tv .skinHeader .emby-tab-button {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    flex: 0 0 auto !important;
-    flex-shrink: 0 !important;
-
-    min-height: 54px !important;
-    height: 54px !important;
-
-    padding: 0 24px !important;
-    margin: 0 4px !important;
-
     box-sizing: border-box !important;
-    border: 1px solid transparent !important;
-    border-radius: var(--df-radius-pill) !important;
-
-    color: rgba(255,255,255,0.78) !important;
-    font-size: 1.06em !important;
-    font-weight: 600 !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-
-    background: rgba(255,255,255,0.025) !important;
-    transform: none !important;
-    scale: 1 !important;
 }
 
 .emby-tab-button-active {
@@ -425,74 +355,93 @@ h1, h2, h3, h4, h5, h6, .pageTitle {
     font-weight: 650 !important;
 }
 
-.layout-tv .skinHeader .emby-tab-button-active {
-    color: var(--df-white) !important;
+.layout-tv .skinHeader .emby-tab-button {
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+
+    /* Material de vidro visível sem mexer nas dimensões do item. */
     background:
         linear-gradient(
             145deg,
-            rgba(255,255,255,0.12),
-            rgba(255,255,255,0.035)
-        ) !important;
-    border-color: rgba(255,255,255,0.17) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.15),
-        0 5px 16px rgba(0,0,0,0.16) !important;
-}
-
-.emby-tab-button-active::after {
-    background: var(--df-red) !important;
-    height: 3px !important;
-    border-radius: 3px;
-    box-shadow: 0 0 12px rgba(229,9,20,0.40);
-}
-
-.layout-tv .skinHeader .emby-tab-button-active::after {
-    left: 22% !important;
-    right: 22% !important;
-    bottom: 4px !important;
-    width: auto !important;
-    height: 3px !important;
-    border-radius: 999px !important;
-}
-
-/* Hover de mouse, sem modificar o tamanho físico do botão. */
-.emby-tab-button:hover,
-.headerButton:hover {
-    color: var(--df-white) !important;
-    background: rgba(255,255,255,0.075) !important;
-}
-
-/* Foco do controle remoto: vermelho Denyflix contido na aba. */
-.layout-tv .skinHeader .emby-tab-button:focus,
-.layout-tv .skinHeader .emby-tab-button:focus-visible,
-.layout-tv .skinHeader .emby-tab-button.show-focus {
-    color: var(--df-white) !important;
-
-    min-height: 54px !important;
-    height: 54px !important;
-    padding: 0 24px !important;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(229,9,20,0.20),
-            rgba(229,9,20,0.09)
+            rgba(255,255,255,0.18) 0%,
+            rgba(255,255,255,0.075) 42%,
+            rgba(255,255,255,0.025) 100%
         ) !important;
 
-    border: 1px solid rgba(229,9,20,0.92) !important;
-    outline: none !important;
-    outline-offset: 0 !important;
+    -webkit-backdrop-filter: blur(16px) saturate(185%) !important;
+    backdrop-filter: blur(16px) saturate(185%) !important;
+
+    border: 1px solid rgba(255,255,255,0.17) !important;
 
     box-shadow:
-        inset 0 0 0 1px rgba(229,9,20,0.72),
-        inset 0 0 0 4px rgba(255,255,255,0.075),
-        0 4px 14px rgba(0,0,0,0.18) !important;
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        inset 0 -1px 0 rgba(255,255,255,0.045),
+        0 5px 16px rgba(0,0,0,0.18) !important;
 
     transform: none !important;
     scale: 1 !important;
 }
 
-/* Foco de mouse e controle nos botões circulares do cabeçalho. */
+.layout-tv .skinHeader .emby-tab-button-active {
+    color: #FFFFFF !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(229,9,20,0.26),
+            rgba(229,9,20,0.10)
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.17),
+            rgba(255,255,255,0.035)
+        ) !important;
+
+    border-color: rgba(229,9,20,0.65) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        inset 0 0 0 1px rgba(229,9,20,0.24),
+        0 5px 16px rgba(0,0,0,0.18) !important;
+}
+
+.emby-tab-button-active::after {
+    background: var(--df-red) !important;
+    height: 3px !important;
+    border-radius: var(--df-radius-pill) !important;
+    box-shadow: 0 0 12px rgba(229,9,20,0.40);
+}
+
+/* Foco vermelho contido no próprio botão: nenhum outline externo. */
+.layout-tv .skinHeader .emby-tab-button:focus,
+.layout-tv .skinHeader .emby-tab-button:focus-visible,
+.layout-tv .skinHeader .emby-tab-button.show-focus {
+    outline: none !important;
+    outline-offset: 0 !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(229,9,20,0.28),
+            rgba(229,9,20,0.12)
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.16),
+            rgba(255,255,255,0.035)
+        ) !important;
+
+    border-color: rgba(229,9,20,0.95) !important;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(229,9,20,0.82),
+        inset 0 0 0 3px rgba(255,255,255,0.10),
+        0 4px 12px rgba(0,0,0,0.16) !important;
+
+    transform: none !important;
+    scale: 1 !important;
+}
+
 .layout-tv .skinHeader .headerButton,
 .layout-tv .skinHeader .headerBackButton,
 .layout-tv .skinHeader .headerHomeButton,
@@ -1296,13 +1245,6 @@ h1, h2, h3, h4, h5, h6, .pageTitle {
                 rgba(8,8,8,0.38)
             );
     }
-
-    .layout-tv .pageTitleWithDefaultLogo.pageTitleWithLogo {
-        width: 9em !important;
-        min-width: 9em !important;
-        max-width: 9em !important;
-        flex-basis: 9em !important;
-    }
 }
 
 @media (max-width: 600px) {
@@ -1391,8 +1333,27 @@ h1, h2, h3, h4, h5, h6, .pageTitle {
     .MuiPopover-paper,
     .MuiMenu-paper,
     .MuiDialog-paper,
-    .MuiDrawer-paper {
-        background-color: rgba(17,17,23,0.94) !important;
+    .MuiDrawer-paper,
+    .layout-tv .skinHeader .emby-tab-button {
+        background:
+            linear-gradient(
+                135deg,
+                rgba(255,255,255,0.18),
+                rgba(255,255,255,0.035) 48%,
+                transparent 100%
+            ),
+            linear-gradient(
+                145deg,
+                rgba(36,36,45,0.72),
+                rgba(13,13,19,0.66)
+            ) !important;
+
+        border-color: rgba(255,255,255,0.18) !important;
+
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.20),
+            inset 0 -1px 0 rgba(255,255,255,0.035),
+            0 10px 32px rgba(0,0,0,0.26) !important;
     }
 }
 
@@ -1497,4 +1458,169 @@ h1, h2, h3, h4, h5, h6, .pageTitle {
 
 /* ==============================================================
    FIM — DENYFLIX LIQUID GLASS XBOX
+   ============================================================== */
+
+
+/* ==============================================================
+   22. AJUSTES FINAIS — TRANSPARÊNCIA, AVATAR E VIDRO XBOX
+   Não redefine dimensões da logo, do cabeçalho ou da navegação.
+   ============================================================== */
+
+/* Transparência do fundo: mantém o backdrop nativo do Jellyfin. */
+html,
+body,
+.skinBody,
+.mainAnimatedPage,
+.mainAnimatedPages,
+.page,
+.homePage,
+.homePage .sections,
+.homePage .section,
+.homePage .verticalSection,
+.homePage .emby-scroller,
+.homePage .itemsContainer,
+.homePage .sectionTitleContainer {
+    background-color: transparent !important;
+}
+
+.backgroundContainer,
+.backgroundContainer.withBackdrop,
+.backdropImage {
+    background-color: transparent !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+
+.homePage::before,
+.homePage::after,
+.homePage .sections::before,
+.homePage .sections::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Avatar real do usuário: IMG ou background-image do Jellyfin. */
+.skinHeader .headerRight {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+}
+
+.skinHeader .headerUserButton {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    background-color: transparent !important;
+}
+
+.skinHeader .headerUserButton img,
+.skinHeader .headerUserButtonImage img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 50% !important;
+}
+
+.skinHeader .headerUserButton .headerUserButtonImage,
+.skinHeader .headerUserButtonImage {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: transparent !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    border-radius: 50% !important;
+}
+
+/* Reforça o Liquid Glass nas superfícies principais.
+   Os gradientes/reflexos continuam visíveis mesmo sem backdrop blur. */
+.skinHeader,
+.MuiAppBar-root {
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,0.16) 0%,
+            rgba(255,255,255,0.035) 35%,
+            transparent 72%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(35,34,43,0.68),
+            rgba(10,10,15,0.58)
+        ) !important;
+
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+
+    border-bottom: 1px solid rgba(255,255,255,0.18) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.20),
+        inset 0 -1px 0 rgba(255,255,255,0.045),
+        0 10px 36px rgba(0,0,0,0.24) !important;
+}
+
+.dialog,
+.paperList,
+.MuiPopover-paper,
+.MuiMenu-paper,
+.MuiDialog-paper,
+.MuiDrawer-paper,
+.actionSheet {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.15),
+            transparent 44%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(37,37,46,0.78),
+            rgba(14,14,19,0.76)
+        ) !important;
+
+    -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+    backdrop-filter: blur(24px) saturate(175%) !important;
+
+    border: 1px solid rgba(255,255,255,0.17) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.19),
+        inset 0 -1px 0 rgba(255,255,255,0.045),
+        0 18px 55px rgba(0,0,0,0.34) !important;
+}
+
+.layout-tv .skinHeader .emby-tab-button {
+    -webkit-backdrop-filter: blur(16px) saturate(185%) !important;
+    backdrop-filter: blur(16px) saturate(185%) !important;
+}
+
+.layout-tv .skinHeader :focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+/* Não aplicar transparência ao player. */
+.videoPlayerContainer,
+.videoPlayerContainer video,
+.htmlvideoplayer {
+    background: #000 !important;
+}
+
+/* ==============================================================
+   FIM DOS AJUSTES — GEOMETRIA ORIGINAL PRESERVADA
    ============================================================== */
