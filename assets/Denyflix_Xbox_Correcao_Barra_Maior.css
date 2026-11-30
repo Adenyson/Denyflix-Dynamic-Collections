@@ -1,0 +1,72 @@
+/*
+ * DENYFLIX — XBOX NAVIGATION SIZE FIX
+ * Complemento da correção anterior.
+ * Cole este bloco DEPOIS de Denyflix_Xbox_Correcao.css.
+ *
+ * Aumenta as abas da barra superior sem aumentar o foco,
+ * sem alterar o tamanho dos ícones circulares e sem deslocar a barra.
+ */
+
+/* Dá mais altura útil à faixa de navegação. */
+.layout-tv .skinHeader .headerTabs,
+.layout-tv .skinHeader .emby-tabs {
+    min-height: 58px !important;
+    height: auto !important;
+    align-items: center !important;
+}
+
+/* Abas maiores e mais legíveis na Home e nas Coleções. */
+.layout-tv .skinHeader .emby-tab-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    height: 50px !important;
+    min-height: 50px !important;
+
+    padding: 0 23px !important;
+    margin: 0 4px !important;
+
+    font-size: 1.08em !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+
+    box-sizing: border-box !important;
+    border-radius: 999px !important;
+}
+
+/* Mantém o foco rigorosamente dentro da nova dimensão da aba. */
+.layout-tv .skinHeader .emby-tab-button:focus,
+.layout-tv .skinHeader .emby-tab-button:focus-visible,
+.layout-tv .skinHeader .emby-tab-button.show-focus {
+    height: 50px !important;
+    min-height: 50px !important;
+    padding: 0 23px !important;
+
+    outline: none !important;
+    outline-offset: 0 !important;
+    transform: none !important;
+    scale: 1 !important;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(229, 9, 20, 0.9),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Indicador da aba ativa continua discreto e dentro do botão. */
+.layout-tv .skinHeader .emby-tab-button-active::after {
+    bottom: 4px !important;
+    left: 20% !important;
+    right: 20% !important;
+    height: 2px !important;
+}
+
+/* Evita que a faixa force os itens para fora do cabeçalho. */
+.layout-tv .skinHeader .headerTabs,
+.layout-tv .skinHeader .emby-tabs {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* FIM — NAVIGATION SIZE FIX */
